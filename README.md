@@ -113,7 +113,7 @@ deploy/             # systemd user service
 doc/                # design docs (in Spanish): vision, ADRs, mockups
 ```
 
-Code identifiers and the design docs in [`doc/`](doc) are in Spanish. The decisions behind the launcher are in [`doc/A2-ADR/`](doc/A2-ADR/README.md); the read-only demo is [ADR-0010](doc/A2-ADR/0010-demo-publica-de-solo-lectura.md).
+Code identifiers and the design docs in [`doc/`](doc) are in Spanish. How it works today is in [`doc/A1-Vision/11-arquitectura-actual.md`](doc/A1-Vision/11-arquitectura-actual.md), and the decisions behind it in [`doc/A2-ADR/`](doc/A2-ADR/README.md); the read-only demo is [ADR-0010](doc/A2-ADR/0010-demo-publica-de-solo-lectura.md).
 
 ## License
 
