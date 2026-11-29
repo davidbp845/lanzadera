@@ -4,7 +4,7 @@
 
 Ver [metodología](A0-Metodologia/metodologia-de-diseno-y-desarrollo.md), donde se explican los tres niveles de trabajo (A, B y C).
 
-Las rutas de código que aparecen en estos documentos (`app.py`, `config/`, `tests/`...) son relativas a la raíz de este repo. `datos/` está fuera de él, en el repo contenedor solo local (`../datos`) ([ADR-0001](A2-ADR/0001-contenedor-local-con-los-datos.md)).
+Las rutas de código que aparecen en estos documentos (`app.py`, `config/`, `tests/`...) son relativas a la raíz de este repo. `datos/` está fuera de él, en el repo contenedor solo local (`../datos`) ([ADR-0024](A2-ADR/0024-contenedor-local-y-repo-publico-lanzadera.md)).
 
 Esta documentación es la fuente de verdad sobre el proceso y la metodología. Si algo de aquí contradice a la memoria de Claude Code o a un `CLAUDE.md`, prevalece este documento: hay que actualizar o borrar el fragmento afectado.
 

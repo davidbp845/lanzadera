@@ -23,4 +23,4 @@ heruka-flow pasó a multi-tenant: varios negocios, cada uno con frontend, panel 
 
 ## Estado
 
-Aceptada (multi-tenant desde 2026-09-19). El punto "Página propia, separada de Proyectos" queda superado por [ADR-0009](0009-negocios-como-filas-de-la-lanzadera.md).
+Superada por [0026](0026-negocios-tipos-y-github-de-cada-fila.md), que repite lo que sigue vigente de esta (issue #25). Antes: Aceptada (multi-tenant desde 2026-09-19). El punto "Página propia, separada de Proyectos" queda superado por [ADR-0009](0009-negocios-como-filas-de-la-lanzadera.md).

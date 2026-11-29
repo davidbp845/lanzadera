@@ -12,5 +12,6 @@ Documento vivo: se actualiza cuando cambia la visión (Nivel A1 de la [metodolog
 8. [Métricas de éxito](8-metricas-de-exito.md)
 9. [Riesgos](9-riesgos.md)
 10. [Ampliaciones futuras](10-ampliaciones-futuras.md)
+11. [Arquitectura actual](11-arquitectura-actual.md): cómo funciona hoy, con las ADR vigentes como el porqué
 
 Las particularidades de cada proyecto no estándar no están aquí, sino en sus [fichas B1](../B1-Fichas-proyecto/README.md).

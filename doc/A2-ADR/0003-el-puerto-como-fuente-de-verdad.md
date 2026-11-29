@@ -23,4 +23,4 @@ Un proyecto puede arrancarse desde home, desde una terminal o desde systemd. Gua
 
 ## Estado
 
-Aceptada (espera a todos los puertos desde 2026-09-14). Ampliada por [0017](0017-lanzadera-en-windows-y-proyectos-sin-puerto.md).
+Superada por [0025](0025-estado-arranque-y-parada-en-linux-y-windows.md), que repite lo que sigue vigente de esta (issue #25). Antes: Aceptada (espera a todos los puertos desde 2026-09-14). Ampliada por [0017](0017-lanzadera-en-windows-y-proyectos-sin-puerto.md).

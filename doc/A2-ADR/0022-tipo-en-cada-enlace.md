@@ -30,4 +30,4 @@ Los proyectos con varios servicios no encajan: Heruka Life (`[negocios.single]`)
 
 ## Estado
 
-Aceptada (2026-11-05) — issue [#17](https://github.com/davidbp845/lanzadera/issues/17).
+Superada por [0026](0026-negocios-tipos-y-github-de-cada-fila.md), que repite lo que sigue vigente de esta (issue #25). Antes: Aceptada (2026-11-05) — issue [#17](https://github.com/davidbp845/lanzadera/issues/17).

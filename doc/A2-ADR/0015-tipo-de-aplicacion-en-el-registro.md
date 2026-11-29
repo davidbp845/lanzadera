@@ -34,4 +34,4 @@ La píldora **Negocios** de ADR-0009 ya hace lo que haría un tipo "heruka-flow"
 
 ## Estado
 
-Aceptada (2026-10-29) — issue [#8](https://github.com/davidbp845/lanzadera/issues/8).
+Superada por [0026](0026-negocios-tipos-y-github-de-cada-fila.md), que repite lo que sigue vigente de esta (issue #25). Antes: Aceptada (2026-10-29) — issue [#8](https://github.com/davidbp845/lanzadera/issues/8).

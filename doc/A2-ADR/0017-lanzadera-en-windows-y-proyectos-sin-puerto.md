@@ -34,4 +34,4 @@ Además, en Windows hay proyectos que corren sin escuchar en ningún puerto, com
 
 ## Estado
 
-Aceptada (2026-10-31) — issue [#9](https://github.com/davidbp845/lanzadera/issues/9).
+Superada por [0025](0025-estado-arranque-y-parada-en-linux-y-windows.md), que repite lo que sigue vigente de esta (issue #25). Antes: Aceptada (2026-10-31) — issue [#9](https://github.com/davidbp845/lanzadera/issues/9).

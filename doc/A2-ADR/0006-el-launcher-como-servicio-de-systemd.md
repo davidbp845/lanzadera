@@ -21,4 +21,4 @@ home tiene que estar disponible siempre, sin abrir una terminal. Algunos proyect
 
 ## Estado
 
-Aceptada (fecha sin documentar). Ampliada por [0017](0017-lanzadera-en-windows-y-proyectos-sin-puerto.md).
+Superada por [0025](0025-estado-arranque-y-parada-en-linux-y-windows.md), que repite lo que sigue vigente de esta (issue #25). Antes: Aceptada (fecha sin documentar). Ampliada por [0017](0017-lanzadera-en-windows-y-proyectos-sin-puerto.md).

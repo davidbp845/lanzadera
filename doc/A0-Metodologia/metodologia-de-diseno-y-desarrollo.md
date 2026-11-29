@@ -39,7 +39,8 @@ Los niveles A y C son los de la parte común de la metodología del método com�
 ### A1. Visión y alcance
 
 - **Documento**: documento de visión, vivo: un fichero por elemento del índice en `doc/A1-Vision/`.
-- **Índice** (ver [A1-Vision](../A1-Vision/README.md)): problema que resuelve · entradas y salidas · modelo de datos · casos de uso y comandos · páginas del panel · integraciones · fuera de alcance · métricas de éxito · riesgos · ampliaciones futuras.
+- **Índice** (ver [A1-Vision](../A1-Vision/README.md)): problema que resuelve · entradas y salidas · modelo de datos · casos de uso y comandos · páginas del panel · integraciones · fuera de alcance · métricas de éxito · riesgos · ampliaciones futuras · arquitectura actual.
+- **Arquitectura actual**: cómo funciona hoy la Lanzadera, en presente y sin historia. Es lo que se lee para saberlo, no las ADR, y la actualizan cada ADR nueva y cada decisión que no llega a ADR.
 - **Resultado**: documentos de referencia que no se "cierran": se actualizan cuando cambia la visión y alimentan el Backlog.
 - **Kanban**: no aplica directamente; cuando algo madura en trabajo accionable nace un issue en **Backlog**.
 - **Skills**: `/dev:nueva-vision`
@@ -47,7 +48,9 @@ Los niveles A y C son los de la parte común de la metodología del método com�
 ### A2. Decisiones de arquitectura (ADR)
 
 - **Documento**: `doc/A2-ADR/NNNN-titulo-corto.md`, un fichero por decisión (patrón ADR de Nygard).
-- **Índice**: Contexto · Decisión · Alternativas descartadas · Consecuencias · Estado (propuesta / aceptada / superada por ADR-N).
+- **Índice**: Contexto · Decisión · Alternativas descartadas · Consecuencias · Estado (propuesta / aceptada / superada por ADR-N / rechazada).
+- **Cuándo**: solo si la decisión es cara de deshacer, cruza capas o cambia un puerto, una entidad o un formato que leen otros. En la Lanzadera eso es, sobre todo, una clave nueva del registro o de otro fichero de `datos/`, o un cambio en `iniciar()`/`detener()`. Lo demás va en su issue y, si describe cómo funciona, en la arquitectura actual.
+- **Superación**: entera o nada. Una ADR que cambia o amplía un punto de otra repite lo que sigue vigente de ella, y la antigua pasa a `Superada`. Detalle en la [parte común](https://github.com/davidbp845/metodo/blob/main/plugins/dev/metodologia.md#a2-decisiones-de-arquitectura-adr).
 - **Resultado**: fichero versionado, citado desde el código o desde el issue de implementación.
 - **Kanban**: se redacta en **Ready** del issue que la origina, o genera su propio issue de implementación.
 - **Skills**: `Plan` (subagente arquitecto) · `/dev:crear-decision` · `/code-review`

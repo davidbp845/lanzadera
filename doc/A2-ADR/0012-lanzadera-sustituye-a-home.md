@@ -30,4 +30,4 @@ Las dos copias tienen el mismo código, salvo la URL del repo y el `.service` de
 
 ## Estado
 
-Aceptada (2026-10-27) — issue [#1](https://github.com/davidbp845/lanzadera/issues/1).
+Superada por [0024](0024-contenedor-local-y-repo-publico-lanzadera.md), que repite lo que sigue vigente de esta (issue #25). Antes: Aceptada (2026-10-27) — issue [#1](https://github.com/davidbp845/lanzadera/issues/1).

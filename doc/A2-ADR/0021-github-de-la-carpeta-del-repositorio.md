@@ -35,4 +35,4 @@ Una clave nueva del registro es código y lleva ADR ([0004](0004-registro-de-pro
 
 ## Estado
 
-Aceptada (2026-11-02) — issue [#12](https://github.com/davidbp845/lanzadera/issues/12).
+Superada por [0026](0026-negocios-tipos-y-github-de-cada-fila.md), que repite lo que sigue vigente de esta (issue #25). Antes: Aceptada (2026-11-02) — issue [#12](https://github.com/davidbp845/lanzadera/issues/12).

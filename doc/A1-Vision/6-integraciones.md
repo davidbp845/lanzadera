@@ -15,9 +15,9 @@ Si un proyecto cambia su estructura (p. ej. pasa a contenedor + submódulo), se 
 - `scripts/dev_up.sh --listar`: una línea por negocio, `id<TAB>front<TAB>panel<TAB>api`.
 - `scripts/dev_up.sh --skip-checks --negocios a,b`: arranca los elegidos.
 - `scripts/dev_down.sh`: para todo el stack. Lo hace por patrón de comando, así que también para cualquier otro proyecto que use `npm run dev` o `astro dev`.
-- Cada negocio vive en la carpeta hermana de heruka-flow con su id: de ahí salen su repositorio y su tablero ([ADR-0021](../A2-ADR/0021-github-de-la-carpeta-del-repositorio.md)).
+- Cada negocio vive en la carpeta hermana de heruka-flow con su id: de ahí salen su repositorio y su tablero ([ADR-0026](../A2-ADR/0026-negocios-tipos-y-github-de-cada-fila.md)).
 
-Ver [ADR-0005](../A2-ADR/0005-negocios-los-puertos-los-decide-heruka-flow.md).
+Ver [ADR-0026](../A2-ADR/0026-negocios-tipos-y-github-de-cada-fila.md).
 
 ## VPS (SSH)
 
@@ -45,14 +45,14 @@ python3 <ruta a lanzadera>/scripts/anadir_enlace.py "descripcion" "url" "etiquet
 - home corre como `home-streamlit.service` (copia en `deploy/`), con `enable`: arranca al iniciar sesión.
 - Un proyecto con servicio propio lleva en su fila `systemctl --user start|stop <servicio>`.
 
-Ver [ADR-0006](../A2-ADR/0006-el-launcher-como-servicio-de-systemd.md).
+Ver [ADR-0025](../A2-ADR/0025-estado-arranque-y-parada-en-linux-y-windows.md).
 
 ## Windows (carpeta Inicio)
 
 - En Windows no hay servicio: un acceso directo a `start.cmd` en la carpeta Inicio (`shell:startup`) arranca el launcher al entrar en la sesión. `start.cmd` usa `venv-windows/`, porque `venv/` es el de Linux y la carpeta puede estar compartida entre los dos sistemas.
 - Los proyectos de Windows llevan en `cmd` su propio script o ejecutable (`.cmd`, `.ps1`, el intérprete con su script), nunca un `start.sh`.
 
-Ver [ADR-0017](../A2-ADR/0017-lanzadera-en-windows-y-proyectos-sin-puerto.md).
+Ver [ADR-0025](../A2-ADR/0025-estado-arranque-y-parada-en-linux-y-windows.md).
 
 ## Terminal
 
