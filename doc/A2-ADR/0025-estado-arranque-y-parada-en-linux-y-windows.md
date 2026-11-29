@@ -44,4 +44,4 @@ Un proyecto puede arrancarse desde el panel, desde una terminal o como servicio,
 
 ## Estado
 
-Propuesta — issue #25. Sustituye a [0003](0003-el-puerto-como-fuente-de-verdad.md), [0006](0006-el-launcher-como-servicio-de-systemd.md), [0014](0014-proyectos-sin-app-solo-enlaces.md) y [0017](0017-lanzadera-en-windows-y-proyectos-sin-puerto.md).
+Aceptada (2026-11-29) — issue #25. Sustituye a [0003](0003-el-puerto-como-fuente-de-verdad.md), [0006](0006-el-launcher-como-servicio-de-systemd.md), [0014](0014-proyectos-sin-app-solo-enlaces.md) y [0017](0017-lanzadera-en-windows-y-proyectos-sin-puerto.md).

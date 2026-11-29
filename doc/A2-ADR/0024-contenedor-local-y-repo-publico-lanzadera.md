@@ -40,4 +40,4 @@ home/                      ← CONTENEDOR: git solo local, sin remoto, hook pre-
 
 ## Estado
 
-Propuesta — issue #25. Sustituye a [0001](0001-contenedor-local-con-los-datos.md) y [0012](0012-lanzadera-sustituye-a-home.md).
+Aceptada (2026-11-29) — issue #25. Sustituye a [0001](0001-contenedor-local-con-los-datos.md) y [0012](0012-lanzadera-sustituye-a-home.md).

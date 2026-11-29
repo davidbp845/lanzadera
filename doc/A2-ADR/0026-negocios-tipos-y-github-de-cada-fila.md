@@ -41,4 +41,4 @@ heruka-flow es multi-tenant: varios negocios, cada uno con frontend, panel y API
 
 ## Estado
 
-Propuesta — issue #25. Sustituye a [0005](0005-negocios-los-puertos-los-decide-heruka-flow.md), [0009](0009-negocios-como-filas-de-la-lanzadera.md), [0015](0015-tipo-de-aplicacion-en-el-registro.md), [0021](0021-github-de-la-carpeta-del-repositorio.md) y [0022](0022-tipo-en-cada-enlace.md).
+Aceptada (2026-11-29) — issue #25. Sustituye a [0005](0005-negocios-los-puertos-los-decide-heruka-flow.md), [0009](0009-negocios-como-filas-de-la-lanzadera.md), [0015](0015-tipo-de-aplicacion-en-el-registro.md), [0021](0021-github-de-la-carpeta-del-repositorio.md) y [0022](0022-tipo-en-cada-enlace.md).

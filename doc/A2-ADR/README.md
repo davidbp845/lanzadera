@@ -31,6 +31,6 @@ Salvo la 0001 y la 0004 (tomadas al aplicar la metodología), recogen decisiones
 | [0021](0021-github-de-la-carpeta-del-repositorio.md) | GitHub de cada fila desde la carpeta de su repositorio: cada negocio, la suya; clave `ruta_github` para los proyectos que arrancan desde otra carpeta | Superada por 0026 |
 | [0022](0022-tipo-en-cada-enlace.md) | Clave `tipo` opcional en cada enlace: la fila sale con el tipo de cualquiera de sus enlaces y, con un filtro de tipo, solo muestra los enlaces de ese tipo | Superada por 0026 |
 | [0023](0023-prioridad-de-cada-fila.md) | Prioridad de 1 a 5 de cada fila en `datos/prioridades.toml`, escrita desde el panel con flechas ↑/↓ | Aceptada |
-| [0024](0024-contenedor-local-y-repo-publico-lanzadera.md) | Contenedor solo local con los datos; el código y la documentación, en el repo público `lanzadera` como submódulo (sustituye a 0001 y 0012) | Propuesta |
-| [0025](0025-estado-arranque-y-parada-en-linux-y-windows.md) | Estado por puerto o por proceso, arranque del launcher y parada en Linux y Windows (sustituye a 0003, 0006, 0014 y 0017) | Propuesta |
-| [0026](0026-negocios-tipos-y-github-de-cada-fila.md) | Negocios como filas, tipo de aplicación y GitHub de cada fila (sustituye a 0005, 0009, 0015, 0021 y 0022) | Propuesta |
+| [0024](0024-contenedor-local-y-repo-publico-lanzadera.md) | Contenedor solo local con los datos; el código y la documentación, en el repo público `lanzadera` como submódulo (sustituye a 0001 y 0012) | Aceptada |
+| [0025](0025-estado-arranque-y-parada-en-linux-y-windows.md) | Estado por puerto o por proceso, arranque del launcher y parada en Linux y Windows (sustituye a 0003, 0006, 0014 y 0017) | Aceptada |
+| [0026](0026-negocios-tipos-y-github-de-cada-fila.md) | Negocios como filas, tipo de aplicación y GitHub de cada fila (sustituye a 0005, 0009, 0015, 0021 y 0022) | Aceptada |
