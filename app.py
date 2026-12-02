@@ -601,18 +601,20 @@ def _cambiar_prioridad(slug: str, paso: int) -> None:
         prioridades.guardar(paths.prioridades(), nuevas)
 
 
-def _pintar_prioridad(columna, slug: str) -> None:
+def _pintar_prioridad(columna, slug: str, prefijo_clave: str = "") -> None:
     valor = _prioridades().get(slug)
     orden = st.session_state.get(ORDEN_COLUMNA)
     if not (orden and orden[0] == "prioridad"):
         columna.markdown(":gray[—]" if valor is None else str(valor))
         return
+    # `prefijo_clave` separa las claves de los widgets de un negocio y de un proyecto con el mismo
+    # nombre; la prioridad guardada sigue indexada por el slug o id a secas.
     # Flechas solo con la tabla ordenada por prioridad: así se ve dónde cae la fila al moverla.
     with columna, st.container(horizontal=True, vertical_alignment="center", gap="xsmall"):
         st.button(
             "",
             icon=":material/arrow_upward:",
-            key=f"prioridad_subir_{slug}",
+            key=f"prioridad_subir_{prefijo_clave}{slug}",
             help=t("prioridad.subir"),
             type="tertiary",
             disabled=valor == prioridades.MAXIMA,
@@ -623,7 +625,7 @@ def _pintar_prioridad(columna, slug: str) -> None:
         st.button(
             "",
             icon=":material/arrow_downward:",
-            key=f"prioridad_bajar_{slug}",
+            key=f"prioridad_bajar_{prefijo_clave}{slug}",
             help=t("prioridad.bajar"),
             type="tertiary",
             disabled=valor is None or valor == prioridades.MINIMA,
@@ -784,7 +786,7 @@ def _render_negocio(negocio: dict, negocios: list[dict], activos: list[dict], ti
         COLUMNAS_LANZADERA, vertical_alignment="center"
     )
     nombre.markdown(f"**{t('negocio', id=negocio['id'])}**")
-    _pintar_prioridad(prioridad, negocio["id"])
+    _pintar_prioridad(prioridad, negocio["id"], "negocio_")
     puerto.markdown(str(negocio["panel"]))
     lista = [(e[0], url_enlace(e)) for e in _enlaces_del_tipo(_enlaces_negocio(negocio), TIPO_NEGOCIOS, tipos)]
     _pintar_estado(

@@ -415,7 +415,17 @@ def test_las_flechas_cambian_la_prioridad_y_la_guardan(con_prioridades):
     at.button(key="orden_prioridad").click().run()
     at.button(key="prioridad_subir_simple").click().run()
     at.button(key="prioridad_subir_docs").click().run()
-    at.button(key="prioridad_bajar_a").click().run()
+    at.button(key="prioridad_bajar_negocio_a").click().run()
     assert not at.exception
     assert prioridades.cargar(con_prioridades) == {"simple": 3, "multi": 5, "a": 1, "docs": 1}
     assert _nombres(at)[:4] == ["**Multi**", "**Simple**", "**Docs**", "**Negocio a**"]
+
+
+def test_un_negocio_con_el_slug_de_un_proyecto_no_repite_las_claves_de_las_flechas(lanzadera, con_prioridades):
+    # `dev_up.sh --listar` decide los ids de los negocios; uno puede coincidir con un slug del registro.
+    lanzadera.listar = "simple\t4321\t8520\t8001\n"
+    at = _abrir()
+    at.button(key="orden_prioridad").click().run()
+    assert not at.exception
+    assert at.button(key="prioridad_subir_simple")
+    assert at.button(key="prioridad_subir_negocio_simple")
