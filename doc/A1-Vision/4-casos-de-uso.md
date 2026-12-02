@@ -17,6 +17,7 @@
 | Seguir las decisiones de arquitectura de los proyectos | Página "ADR": gráfico por proyecto y estado, «Para revisar» y, por proyecto, la tabla de sus ADR con su implementación e issues |
 | Ver cuánta RAM (y VRAM, con GPU NVIDIA) gasta cada proyecto | Página "Local": indicadores, barra por proyecto y servicio, y la tabla en "Ver como tabla" |
 | Cambiar de idioma | Lateral: `ES` / `EN` |
+| Reiniciar la Lanzadera (tras cambiar módulos o si se ha quedado colgada) | `./reiniciar.sh`: reinicia el servicio `home-streamlit` y espera a que el panel responda. Si hay proyectos arrancados desde el panel, que el reinicio también para, los lista y pide confirmación (`--si` la salta) |
 | Probar la demo de solo lectura | `HOME_LAUNCHER_DEMO=1 ./start.sh --server.port <libre>` (en `:8501` ya está el servicio) |
 | Usar la Lanzadera en Windows | `start.cmd`, que crea `venv-windows/` la primera vez; un acceso directo a él en la carpeta Inicio la arranca al entrar. `HOME_LAUNCHER_DATOS` (variable de usuario de Windows, `setx`) apunta al registro de Windows ([ADR-0025](../A2-ADR/0025-estado-arranque-y-parada-en-linux-y-windows.md)) |
 

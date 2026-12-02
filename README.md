@@ -82,7 +82,7 @@ A link can carry its own `tipo` when its service uses another framework (a Strea
 | `HOME_LAUNCHER_DEMO` | `1` for the read-only demo |
 | `HOME_LAUNCHER_IDIOMA` | Initial language, `es` or `en` (default `es`; `en` in demo mode); switch it in the sidebar |
 
-Run it with `./start.sh` (port 8501, localhost only, set in `.streamlit/config.toml`). It has no authentication: never expose it to a network. For daily use there is a systemd user service in [`deploy/`](deploy). On Windows, run `start.cmd` instead: it creates its own `venv-windows/` the first time; a shortcut to it in the Startup folder starts it at logon. Processes, ports and RAM are read with `psutil` on both systems; GPU memory per process, with `nvidia-smi` when there is one.
+Run it with `./start.sh` (port 8501, localhost only, set in `.streamlit/config.toml`). It has no authentication: never expose it to a network. For daily use there is a systemd user service in [`deploy/`](deploy). `./reiniciar.sh` restarts that service and waits for the panel to answer; since systemd also stops the projects started from the panel, it lists them and asks first (`--si` skips the question). On Windows, run `start.cmd` instead: it creates its own `venv-windows/` the first time; a shortcut to it in the Startup folder starts it at logon. Processes, ports and RAM are read with `psutil` on both systems; GPU memory per process, with `nvidia-smi` when there is one.
 
 ## Development
 
