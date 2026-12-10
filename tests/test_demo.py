@@ -333,14 +333,16 @@ def test_la_pagina_adr_de_la_demo_marca_la_propuesta_con_los_issues_cerrados(mod
         ),
     ],
 )
-def test_las_pildoras_de_orden_dejan_solo_las_filas_con_tablero_ordenadas(modo_demo, orden, esperado):
+def test_las_pildoras_de_orden_ordenan_y_dejan_al_final_las_filas_sin_tablero(modo_demo, orden, esperado):
     at = AppTest.from_file(APP, default_timeout=30)
     at.session_state["orden_lanzadera"] = orden
     at.run()
     assert not at.exception
     nombres = [m.value for m in at.markdown if m.value.startswith("**") and m.value != "**GitHub**"]
-    assert len(nombres) == 9  # sin AI agents course ni Business bloom, que no tienen tablero
+    assert len(nombres) == 11
     assert nombres[:6] == [f"**{n}**" for n in esperado]
+    # Sin tablero, al final y en el orden del registro, para que el interruptor de todas las alcance.
+    assert nombres[-2:] == ["**AI agents course**", "**Business bloom**"]
 
 
 def test_en_la_demo_las_flechas_de_prioridad_no_escriben(modo_demo):

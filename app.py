@@ -1145,14 +1145,16 @@ def render_proyectos() -> None:
     if columna_orden:
         visibles = _ordenar_por_columna(visibles, *columna_orden)
     if orden:
-        # Ordenar por un estado del tablero solo tiene sentido en las apps que tienen tablero.
+        # Las filas sin tablero van al final, en el orden del registro, y no se quitan: el
+        # interruptor de todas actúa sobre las visibles y se saltaría las demos y las apps sin tablero.
         # Abiertos: el total sin Done, el mismo que ordena el gráfico «Issues abiertos por estado».
         estados = github.ESTADOS[:4] if orden == ORDEN_ABIERTOS else [orden.removeprefix("↓ ")]
         recuentos = _recuentos(_tableros())
-        visibles = sorted(
-            (f for f in visibles if recuentos.get(f["tablero"])),
-            key=lambda f: sum(recuentos[f["tablero"]][e] for e in estados),
-            reverse=True,
+        con_tablero = [f for f in visibles if recuentos.get(f["tablero"])]
+        sin_tablero = [f for f in visibles if not recuentos.get(f["tablero"])]
+        visibles = (
+            sorted(con_tablero, key=lambda f: sum(recuentos[f["tablero"]][e] for e in estados), reverse=True)
+            + sin_tablero
         )
     # Junto al recuento, lo que lo explica: búsqueda, píldoras de filtro y orden activos.
     activos = [
