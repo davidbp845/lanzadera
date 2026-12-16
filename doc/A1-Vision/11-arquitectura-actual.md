@@ -11,7 +11,7 @@ Cómo funciona hoy la Lanzadera. Es lo que se lee para saberlo: las ADR de [A2](
 
 ## Código
 
-- **Estructura plana** ([0007](../A2-ADR/0007-estructura-plana-sin-hexagonal.md)): `app.py` con las páginas Streamlit y el control de procesos; `config/` con rutas y cargadores (`paths`, `proyectos`, `prioridades`, `vps`); y un módulo por integración: `ram.py` (procesos, puertos y RAM con `psutil`), `negocios.py`, `github.py`, `actividad.py`, `adrs.py`, `vps.py`, más `graficos.py`, `textos.py` y `demo.py`.
+- **Estructura plana** ([0007](../A2-ADR/0007-estructura-plana-sin-hexagonal.md)): `app.py` con las páginas Streamlit y el control de procesos; `config/` con rutas y cargadores (`paths`, `proyectos`, `prioridades`, `vps`); y un módulo por integración: `ram.py` (procesos, puertos y RAM con `psutil`), `negocios.py`, `github.py`, `actividad.py`, `adrs.py`, `vps.py`, más `graficos.py`, `idioma.py` (con los catálogos de `textos/`) y `demo.py`.
 - **Tests** con `tests/fixtures/` y `demo/`: ninguno arranca procesos, abre SSH ni necesita `datos/`. Las páginas se comprueban con `streamlit.testing.v1.AppTest`.
 
 ## Estado, arranque y parada
@@ -38,5 +38,5 @@ Cómo funciona hoy la Lanzadera. Es lo que se lee para saberlo: las ADR de [A2](
 ## Despliegues
 
 - **Uso**: `127.0.0.1:8501`, sin autenticación.
-- **Demo pública** ([0010](../A2-ADR/0010-demo-publica-de-solo-lectura.md)): el mismo código con `HOME_LAUNCHER_DEMO=1` en Streamlit Community Cloud, que se despliega con cada push a `main`. Es solo lectura de verdad: cada función que consulta el sistema lee `demo/` en vez de ejecutar nada. Los textos visibles salen de `textos.py` en español o inglés (`HOME_LAUNCHER_IDIOMA`).
+- **Demo pública** ([0010](../A2-ADR/0010-demo-publica-de-solo-lectura.md)): el mismo código con `HOME_LAUNCHER_DEMO=1` en Streamlit Community Cloud, que se despliega con cada push a `main`. Es solo lectura de verdad: cada función que consulta el sistema lee `demo/` en vez de ejecutar nada. Los textos visibles salen de `textos/` en español, catalán o inglés (`HOME_LAUNCHER_IDIOMA`).
 - **Licencia** MIT para el repo ([0011](../A2-ADR/0011-licencia-mit.md)).
