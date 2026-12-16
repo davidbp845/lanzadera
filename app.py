@@ -1,6 +1,7 @@
 import html
 import json
 import os
+import re
 import socket
 import subprocess
 import time
@@ -16,11 +17,11 @@ import adrs
 import demo
 import github
 import graficos
+import idioma
 import negocios as negocios_hf
 import ram
-import textos
 import vps
-from config import paths, prioridades
+from config import paths, preferencias, prioridades
 from config.proyectos import cargar as cargar_registro
 from config.proyectos import url_enlace
 from config.vps import cargar as cargar_servidores
@@ -37,12 +38,36 @@ def _idioma() -> str:
 
 
 def t(clave: str, **huecos) -> str:
-    return textos.texto(_idioma(), clave, **huecos)
+    return idioma.texto(_idioma(), clave, **huecos)
+
+
+# En la demo, la elección de la ayuda dura la sesión y no se escribe.
+AYUDA_DEMO = "ayuda_demo"
+
+
+def con_ayuda() -> bool:
+    return st.session_state.get(AYUDA_DEMO, True) if DEMO else preferencias.ayuda(paths.preferencias())
+
+
+def ayuda(texto: str) -> None:
+    """Explicación en pantalla; los avisos, errores y recuentos no pasan por aquí."""
+    if con_ayuda():
+        st.caption(texto)
+
+
+def pista(texto: str | None) -> str | None:
+    """Texto de un `help=`."""
+    return texto if con_ayuda() else None
+
+
+def _md(texto: str) -> str:
+    # Los nombres salen del registro: sin escapar, un `_`, `*` o `:` les cambiaría el formato.
+    return re.sub(r"([\\`*_\[\]~$:<>#|])", r"\\\1", texto)
 
 
 def _numero(texto: str) -> str:
-    # Los números se formatean con coma decimal; en inglés, con punto.
-    return texto if _idioma() == "es" else texto.replace(",", ".")
+    # Coma decimal en español y catalán; punto en inglés.
+    return texto.replace(",", ".") if _idioma() == "en" else texto
 
 
 # En la demo, DEMO en la pestaña para no confundirla con el panel de verdad abierto al lado.
@@ -372,7 +397,7 @@ def _pastillas(cuenta: dict) -> str:
 
 def _buscar(key: str, placeholder: str) -> str:
     return st.text_input(
-        t("buscar"),
+        t("buscar.etiqueta"),
         type="search",
         live=True,
         placeholder=placeholder,
@@ -483,7 +508,7 @@ def _pintar_enlaces(columna, enlaces: list[tuple[str, str]]) -> None:
     if DEMO:
         columna.markdown(" · ".join(_sin_enlace(e, t("demo.enlace")) for e, _url in enlaces), unsafe_allow_html=True)
     else:
-        columna.markdown(" · ".join(f"[{etiqueta}]({url})" for etiqueta, url in enlaces))
+        columna.markdown(" · ".join(f"[{_md(etiqueta)}]({url})" for etiqueta, url in enlaces))
 
 
 def _pintar_estado(columna, texto: str, abrir: str | None = None) -> None:
@@ -503,14 +528,14 @@ def _pintar_estado(columna, texto: str, abrir: str | None = None) -> None:
     columna.markdown(piezas, unsafe_allow_html=True)
 
 
-def _interruptor(key: str, on_change, ayuda: str | None = None, deshabilitado: bool = False, **valor) -> None:
+def _interruptor(key: str, on_change, explicacion: str | None = None, deshabilitado: bool = False, **valor) -> None:
     st.toggle(
-        "activo",
+        t("interruptor.activo"),
         key=key,
         on_change=on_change,
         label_visibility="collapsed",
         disabled=DEMO or deshabilitado,
-        help=t("demo.deshabilitado") if DEMO else ayuda,
+        help=t("demo.deshabilitado") if DEMO else pista(explicacion),
         **valor,
     )
 
@@ -550,7 +575,9 @@ def _interruptor_todos(visibles: list[dict]) -> None:
             for espera in esperas:
                 espera.result()
 
-    _interruptor(key, _on_change, ayuda=t("interruptor_todos"), deshabilitado=not (proyectos or negocios_visibles))
+    _interruptor(
+        key, _on_change, explicacion=t("interruptor_todos"), deshabilitado=not (proyectos or negocios_visibles)
+    )
 
 
 def _enlaces_proyecto(proyecto: dict, activo: bool | None) -> list[tuple]:
@@ -615,7 +642,7 @@ def _pintar_prioridad(columna, slug: str, prefijo_clave: str = "") -> None:
             "",
             icon=":material/arrow_upward:",
             key=f"prioridad_subir_{prefijo_clave}{slug}",
-            help=t("prioridad.subir"),
+            help=pista(t("prioridad.subir")),
             type="tertiary",
             disabled=valor == prioridades.MAXIMA,
             on_click=_cambiar_prioridad,
@@ -626,7 +653,7 @@ def _pintar_prioridad(columna, slug: str, prefijo_clave: str = "") -> None:
             "",
             icon=":material/arrow_downward:",
             key=f"prioridad_bajar_{prefijo_clave}{slug}",
-            help=t("prioridad.bajar"),
+            help=pista(t("prioridad.bajar")),
             type="tertiary",
             disabled=valor is None or valor == prioridades.MINIMA,
             on_click=_cambiar_prioridad,
@@ -638,7 +665,7 @@ def _render_proyecto(proyecto: dict, activo: bool | None, tipo_fila: str | None 
     nombre, prioridad, puerto, estado, enlaces, enlaces_github, interruptor = st.columns(
         COLUMNAS_LANZADERA, vertical_alignment="center"
     )
-    nombre.markdown(f"**{proyecto['nombre']}**")
+    nombre.markdown(f"**{_md(proyecto['nombre'])}**")
     _pintar_prioridad(prioridad, proyecto["slug"])
     if proyecto["puerto"] is None and not proyecto["proceso"]:
         for columna in (puerto, estado, enlaces, interruptor):
@@ -760,7 +787,7 @@ def _render_negocios_todos(negocios: list[dict], activos: list[dict]) -> None:
     nombre.markdown(f"**{t('todos_negocios')}**")
     _pintar_prioridad(prioridad, SLUG_NEGOCIOS)
     _pintar_estado(estado, t("estado.activo") if activos else t("estado.parado"))
-    enlaces.markdown(", ".join(n["id"] for n in activos))
+    enlaces.markdown(", ".join(_md(n["id"]) for n in activos))
     _pintar_github(enlaces_github, HERUKA_FLOW)
     with interruptor:
         key = "switch_negocios_todos"
@@ -785,7 +812,7 @@ def _render_negocio(negocio: dict, negocios: list[dict], activos: list[dict], ti
     nombre, prioridad, puerto, estado, enlaces, enlaces_github, interruptor = st.columns(
         COLUMNAS_LANZADERA, vertical_alignment="center"
     )
-    nombre.markdown(f"**{t('negocio', id=negocio['id'])}**")
+    nombre.markdown(f"**{_md(t('negocio', id=negocio['id']))}**")
     _pintar_prioridad(prioridad, negocio["id"], "negocio_")
     puerto.markdown(str(negocio["panel"]))
     lista = [(e[0], url_enlace(e)) for e in _enlaces_del_tipo(_enlaces_negocio(negocio), TIPO_NEGOCIOS, tipos)]
@@ -916,11 +943,6 @@ def _filas_lanzadera() -> list[dict]:
     return filas
 
 
-def _aviso_demo() -> None:
-    if DEMO:
-        st.info(t("demo.aviso"), icon=":material/info:")
-
-
 def _titulo_tarjeta(texto: str) -> None:
     # HTML y no "**negrita**": la tabla de proyectos reconoce sus nombres por la negrita.
     st.markdown(f'<span style="font-size:1.05rem;font-weight:600">{html.escape(texto)}</span>', unsafe_allow_html=True)
@@ -977,7 +999,7 @@ def _tarjetas_plegables(clave: str, tarjetas: list[tuple]) -> None:
                 st.button(
                     "",
                     icon=":material/expand_less:" if visibles else ":material/expand_more:",
-                    help=t("tarjetas.plegar") if visibles else t("tarjetas.desplegar"),
+                    help=pista(t("tarjetas.plegar") if visibles else t("tarjetas.desplegar")),
                     key=f"plegar_{id_tarjeta}",
                     type="tertiary",
                     on_click=_alternar,
@@ -986,7 +1008,8 @@ def _tarjetas_plegables(clave: str, tarjetas: list[tuple]) -> None:
             if not visibles:
                 st.caption(resumen)
                 continue
-            st.caption(subtitulo)
+            if subtitulo:
+                st.caption(subtitulo)
             if pintar:
                 pintar()
 
@@ -1009,7 +1032,7 @@ def _graficos_lanzadera() -> None:
             (
                 "issues",
                 t("issues.titulo"),
-                t("issues.sub") if issues else t("issues.vacio"),
+                pista(t("issues.sub")) if issues else t("issues.vacio"),
                 t("issues.resumen", n=abiertos, tableros=len(issues)),
                 (lambda: _grafico_issues(issues, ejes)) if issues else None,
             ),
@@ -1075,7 +1098,6 @@ def _ordenar_por_columna(filas: list[dict], clave: str, sentido: str) -> list[di
 
 def render_proyectos() -> None:
     st.title(t("pagina.Lanzadera"), anchor=False)
-    _aviso_demo()
 
     filas = _filas_lanzadera()
     if _tableros():
@@ -1093,7 +1115,7 @@ def render_proyectos() -> None:
         # Un solo grupo de píldoras, para que queden todas a la misma distancia; el filtro
         # separa carpetas, tipos y estados: OR dentro de cada grupo, AND entre grupos y con el buscador.
         seleccion = st.pills(
-            "Filtros",
+            t("filtros"),
             [*carpetas_filas, *tipos_filas, *ESTADOS],
             selection_mode="multi",
             format_func=lambda o: t(f"filtro.{o}") if o in ESTADOS else o,
@@ -1132,7 +1154,7 @@ def render_proyectos() -> None:
         orden = None
         if _tableros():
             orden = st.pills(
-                "Ordenar por issues en",
+                t("orden.etiqueta"),
                 [ORDEN_ABIERTOS, *(f"↓ {estado}" for estado in github.ESTADOS)],
                 selection_mode="single",
                 format_func=_texto_orden,
@@ -1208,7 +1230,6 @@ def _parse_etiquetas(categoria: str) -> list[str]:
 
 def render_enlaces() -> None:
     st.title(t("pagina.Enlaces"), anchor=False)
-    _aviso_demo()
 
     df = cargar_enlaces()
     if df.empty:
@@ -1250,7 +1271,7 @@ def render_enlaces() -> None:
 <style>
   body {{ font-family: -apple-system, Segoe UI, Roboto, sans-serif; }}
   #filtro {{
-    width: 100%; padding: 10px; margin-bottom: 12px; font-size: 15px;
+    width: 100%; max-width: 20rem; display: block; padding: 10px; margin-bottom: 12px; font-size: 15px;
     box-sizing: border-box; border: 1px solid light-dark(#ccc, #4a4c57); border-radius: 6px;
   }}
   table {{ border-collapse: collapse; width: 100%; font-size: 14px; table-layout: fixed; }}
@@ -1356,7 +1377,7 @@ def _bytes(valor: float) -> str:
 
 
 def _porcentaje(pct: float) -> str:
-    return f"{pct:.0f} %" if _idioma() == "es" else f"{pct:.0f}%"
+    return f"{pct:.0f}%" if _idioma() == "en" else f"{pct:.0f} %"
 
 
 def _medidores_vps(secciones: list[tuple[str, str]]) -> None:
@@ -1388,7 +1409,6 @@ def _medidores_vps(secciones: list[tuple[str, str]]) -> None:
 
 def render_vps() -> None:
     st.title(t("pagina.VPS"), anchor=False)
-    _aviso_demo()
 
     servidores = cargar_servidores()
     if not servidores:
@@ -1398,7 +1418,9 @@ def render_vps() -> None:
     if len(servidores) == 1:
         servidor = servidores[0]
     else:
-        servidor = st.selectbox(t("vps.servidor"), servidores, format_func=lambda s: s["nombre"])
+        servidor = st.selectbox(
+            t("vps.servidor"), servidores, format_func=lambda s: s["nombre"], key="servidor", bind="query-params"
+        )
     host = servidor["host"]
 
     # Se guarda por servidor para que los reruns de Streamlit no repitan la
@@ -1440,7 +1462,7 @@ def render_vps() -> None:
             with columna:
                 # Negrita en vez de st.subheader: cada línea cuenta para que quepa sin scroll.
                 clave = f"seccion.{titulo}"
-                st.markdown(f"**{t(clave) if clave in textos.TEXTOS['es'] else titulo}**")
+                st.markdown(f"**{t(clave) if clave in idioma.catalogo('es') else titulo}**")
                 # Partir líneas en vez de scroll horizontal: lo que no cabe en la columna se ve igual.
                 st.code(texto or t("vps.sin_salida"), language=None, wrap_lines=True)
 
@@ -1467,9 +1489,13 @@ def _puertos_registro() -> list[tuple[int, str, bool]]:
     return [(puerto, nombre, _puerto_activo(puerto)) for puerto, nombre in puertos.items()]
 
 
+def _alto_tabla(filas: int) -> int:
+    # Las filas más la cabecera, hasta unas 20.
+    return min(35 * (filas + 1) + 3, 35 * 21 + 3)
+
+
 def render_local() -> None:
     st.title(t("pagina.Local"), anchor=False)
-    _aviso_demo()
 
     # Igual que VPS: se mide al entrar por primera vez y al recalcular, no en cada rerun.
     col_estado, col_boton = st.columns([4, 1], vertical_alignment="center")
@@ -1501,10 +1527,10 @@ def render_local() -> None:
         st.info(t("local.ninguno"))
         return
     for a, b in medicion["compartidos"]:
-        st.warning(t("local.compartidos", a=a, b=b))
+        st.warning(t("local.compartidos", a=_md(a), b=_md(b)))
     ocultos = [m["nombre"] for m in medicion["proyectos"] if m["kb"] is None]
     if ocultos:
-        st.info(t("local.ocultos", nombres=", ".join(ocultos)))
+        st.info(t("local.ocultos", nombres=_md(", ".join(ocultos))))
 
     visibles = [m for m in medicion["proyectos"] if m["kb"] is not None]
     total = sum(m["kb"] for m in visibles)
@@ -1552,13 +1578,13 @@ def render_local() -> None:
     col_grafico, col_puertos = st.columns([2, 1])
     with col_grafico, st.container(border=True, height="stretch"):
         _titulo_tarjeta(t("local.grafico"))
-        st.caption(t("local.grafico_sub"))
+        ayuda(t("local.grafico_sub"))
         if visibles:
             ejes = {"proyecto": t("eje.proyecto"), "servicio": t("col.servicio"), "ram": t("col.ram")}
             st.altair_chart(graficos.ram_por_proyecto(visibles, ejes, _ram), width="stretch")
     with col_puertos, st.container(border=True, height="stretch"):
         _titulo_tarjeta(t("local.puertos"))
-        st.caption(t("local.puertos_sub"))
+        ayuda(t("local.puertos_sub"))
         st.html(graficos.puertos(_puertos_registro()))
 
     with st.expander(t("local.tabla")):
@@ -1579,7 +1605,7 @@ def render_local() -> None:
                 **({t("col.vram"): _ram(total_vram)} if gpu_kb else {}),
             }
         )
-        st.dataframe(pd.DataFrame(filas), hide_index=True, width="stretch")
+        st.dataframe(pd.DataFrame(filas), hide_index=True, width="stretch", height=_alto_tabla(len(filas)))
 
         for m in medicion["proyectos"]:
             if m["desglose"]:
@@ -1599,11 +1625,12 @@ def render_local() -> None:
                     ),
                     hide_index=True,
                     width="stretch",
+                    height=_alto_tabla(len(m["desglose"])),
                 )
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
-def _adrs_por_carpeta() -> list[tuple[list[str], dict]]:
+def _adrs_por_carpeta(idioma_nombres: str) -> list[tuple[list[str], dict]]:
     """`(nombres, proyecto)` por carpeta de ADR: las filas que comparten carpeta cuentan una vez."""
     nombres_y_rutas = [(p["nombre"], p["path_github"]) for p in PROYECTOS if p["path_github"]] + _carpetas_negocios()
     if CON_NEGOCIOS:
@@ -1674,8 +1701,7 @@ def _proyecto_adr_a_url() -> None:
 
 def render_adr() -> None:
     st.title(t("pagina.ADR"), anchor=False)
-    _aviso_demo()
-    grupos = _adrs_por_carpeta()
+    grupos = _adrs_por_carpeta(_idioma())
     if not grupos:
         st.info(t("adr.vacio"))
         return
@@ -1731,14 +1757,14 @@ def render_adr() -> None:
             (
                 "adr_grafico",
                 t("adr.grafico"),
-                t("adr.grafico_sub"),
+                pista(t("adr.grafico_sub")),
                 " · ".join(f"{nombre}: {n}" for nombre, n in por_estado if n),
                 _grafico_adr,
             ),
             (
                 "adr_revisar",
                 t("adr.revisar"),
-                t("adr.revisar_sub"),
+                pista(t("adr.revisar_sub")),
                 t("adr.revisar_resumen", n=len(revisar), propuestas=propuestas, en_curso=en_curso),
                 _revisar_adr,
             ),
@@ -1836,7 +1862,24 @@ def render_adr() -> None:
         ),
         unsafe_allow_javascript=True,
     )
-    st.caption(t("adr.leyenda_issues"))
+    ayuda(t("adr.leyenda_issues"))
+
+
+def _guardar_ayuda() -> None:
+    activa = st.session_state["ayuda_pantalla"]
+    if DEMO:
+        st.session_state[AYUDA_DEMO] = activa
+    else:
+        preferencias.guardar_ayuda(paths.preferencias(), activa)
+    st.toast(t("ayuda.guardada"), icon=":material/check:")
+
+
+def render_configuracion() -> None:
+    st.title(t("pagina.Configuracion"), anchor=False)
+    st.session_state["ayuda_pantalla"] = con_ayuda()
+    st.toggle(t("ayuda.interruptor"), key="ayuda_pantalla", on_change=_guardar_ayuda)
+    # Explica el propio interruptor: se ve también con la ayuda apagada.
+    st.caption(t("ayuda.explicacion"))
 
 
 # Una página de función por apartado, con url_path fijo (la de por defecto va en /): al recargar
@@ -1847,6 +1890,9 @@ PAGINAS = [
     st.Page(render_enlaces, title=t("pagina.Enlaces"), icon=":material/link:", url_path="enlaces"),
     st.Page(render_vps, title=t("pagina.VPS"), icon=":material/dns:", url_path="vps"),
     st.Page(render_local, title=t("pagina.Local"), icon=":material/memory:", url_path="local"),
+    st.Page(
+        render_configuracion, title=t("pagina.Configuracion"), icon=":material/settings:", url_path="configuracion"
+    ),
 ]
 pagina = st.navigation(PAGINAS, position="hidden")
 # La página principal se llama como la app: solo el nombre, sin repetirlo.
@@ -1855,6 +1901,8 @@ st.set_page_config(page_title=TITULO_APP if pagina is PAGINAS[0] else f"{pagina.
 with st.sidebar:
     st.title(t("app.nombre"), anchor=False)
     st.caption(t("app.frase"))
+    if DEMO:
+        st.info(t("demo.aviso"), icon=":material/science:")
     for p in PAGINAS:
         st.page_link(p)
     st.segmented_control(

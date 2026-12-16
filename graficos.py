@@ -60,9 +60,14 @@ def _texto_suave() -> str:
 
 MESES = {
     "es": ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
+    "ca": ["gen", "feb", "març", "abr", "maig", "juny", "jul", "ago", "set", "oct", "nov", "des"],
     "en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
 }
-DIAS = {"es": ["L", "", "X", "", "V", "", ""], "en": ["Mon", "", "Wed", "", "Fri", "", ""]}
+DIAS = {
+    "es": ["L", "", "X", "", "V", "", ""],
+    "ca": ["dl", "", "dc", "", "dv", "", ""],
+    "en": ["Mon", "", "Wed", "", "Fri", "", ""],
+}
 
 
 def _ejes(chart: alt.Chart) -> alt.Chart:

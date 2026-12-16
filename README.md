@@ -71,6 +71,8 @@ A link can carry its own `tipo` when its service uses another framework (a Strea
 
 **`prioridades.toml`**: `"slug" = 1..5` per row (5 is the highest), written only by the panel's arrows; it never commits. Rows without an entry have no priority.
 
+**`preferencias.toml`**: `ayuda = true|false`, the on-screen help switch, written only by the Settings page.
+
 **`vps.toml`**: `[[vps]]` entries with `nombre` and `host`, an alias from `~/.ssh/config`. Credentials never go in the file. What runs on the server is always [`scripts/estado_vps.sh`](scripts/estado_vps.sh), read-only.
 
 **GitHub boards** are optional. A project gets its repo link from its git `origin` (or its first submodule's) and its board from a line like ``- Tablero: project "Home" (owner `me`, número `9`)`` in the nearest `CLAUDE.md` with a `## Método` section. Board counts need `gh` logged in.
@@ -80,7 +82,7 @@ A link can carry its own `tipo` when its service uses another framework (a Strea
 | `HOME_LAUNCHER_DATOS` | Data folder (default `../datos`; `demo/` in demo mode) |
 | `HOME_LAUNCHER_RAIZ` | Folder the registry paths are relative to (default: three levels above the repo) |
 | `HOME_LAUNCHER_DEMO` | `1` for the read-only demo |
-| `HOME_LAUNCHER_IDIOMA` | Initial language, `es` or `en` (default `es`; `en` in demo mode); switch it in the sidebar |
+| `HOME_LAUNCHER_IDIOMA` | Initial language, `es`, `ca` or `en` (default `es`; `en` in demo mode); switch it in the sidebar |
 
 Run it with `./start.sh` (port 8501, localhost only, set in `.streamlit/config.toml`). It has no authentication: never expose it to a network. For daily use there is a systemd user service in [`deploy/`](deploy). `./reiniciar.sh` restarts that service and waits for the panel to answer; since systemd also stops the projects started from the panel, it lists them and asks first (`--si` skips the question). On Windows, run `start.cmd` instead: it creates its own `venv-windows/` the first time; a shortcut to it in the Startup folder starts it at logon. Processes, ports and RAM are read with `psutil` on both systems; GPU memory per process, with `nvidia-smi` when there is one.
 
@@ -96,7 +98,7 @@ Tests use only `tests/fixtures/` and `demo/`. None of them starts processes, ope
 
 ```
 app.py              # Streamlit pages and process control
-textos.py           # visible texts in Spanish and English
+textos/             # visible texts in Spanish, Catalan and English (read by idioma.py)
 graficos.py         # Altair charts and stat tiles
 actividad.py        # commits per day across the registry's repos (git log)
 demo.py             # sample data used instead of querying the system in demo mode

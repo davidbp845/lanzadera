@@ -1,0 +1,201 @@
+idioma = "Idioma"
+actualizar_tableros = "Actualizar tableros"
+consultando_tableros = "Consultando los tableros de GitHub…"
+contador = "{n} de {total}"
+esta_app = "esta app"
+interruptor_todos = "Arrancar o parar todas las filas visibles"
+repositorio = "repositorio"
+tablero = "tablero"
+en_curso = "Claude Code trabajando ahora en"
+todos_negocios = "Heruka Flow"
+negocio = "Negocio {id}"
+refrescar = "Refrescar"
+recalcular = "Recalcular"
+script_arranque = "Script de arranque"
+backend_comun = "Backend común"
+filtros = "Filtros"
+
+[app]
+nombre = "Lanzadera"
+frase = "Arranca, para y enlaza las apps locales"
+
+[pagina]
+Lanzadera = "Lanzadera"
+Enlaces = "Enlaces"
+VPS = "VPS"
+Local = "Local"
+ADR = "ADR"
+Configuracion = "Configuración"
+
+[adr]
+resumen = "{n} ADR en {proyectos} proyectos · leídas de `doc/A2-ADR/` de cada proyecto"
+actualizar = "Actualizar"
+vacio = "Ningún proyecto del registro tiene ADR en `doc/A2-ADR/`."
+grafico = "ADR por estado"
+grafico_sub = "Decisiones de arquitectura de cada proyecto, por su estado"
+revisar = "Para revisar"
+revisar_sub = "El estado escrito no cuadra con sus issues en GitHub."
+revisar_nada = "Nada que revisar: cada estado cuadra con sus issues."
+revisar_resumen = "{n} para revisar · {propuestas} propuestas sin decidir · {en_curso} aceptadas con issues abiertos"
+aviso_propuesta = "Propuesta con todos sus issues cerrados: ¿pasa a Aceptada?"
+cuentas = "**{propuestas}** propuestas sin decidir · **{en_curso}** aceptadas con issues abiertos"
+proyecto = "Proyecto"
+todos = "Todos los proyectos"
+filtros = "Filtrar por estado"
+"filtro.en_curso" = "Aceptadas con issues abiertos"
+mostradas = "{n} de {total} ADR · de más a menos issues abiertos"
+"col.proyecto" = "Proyecto"
+leyenda_issues = "Issues: punto relleno, abierto; hueco, cerrado. El estado se lee de GitHub con `gh`; sin respuesta, solo el número."
+"estado.Propuesta" = "Propuesta"
+"estado.Aceptada" = "Aceptada"
+"estado.Superada" = "Superada"
+"estado.Rechazada" = "Rechazada"
+"estado.sin" = "Sin clasificar"
+"col.adr" = "ADR"
+"col.decision" = "Decisión"
+"col.estado" = "Estado"
+"col.implementacion" = "Implementación"
+"col.issues" = "Issues"
+"impl.hecha" = "Hecha"
+"impl.en_curso" = "En curso"
+"impl.pendiente" = "Pendiente"
+"issue.abierto" = "abierto"
+"issue.cerrado" = "cerrado"
+
+[eje]
+adr = "ADR"
+proyecto = "Proyecto"
+estado = "Estado"
+issues = "Issues"
+
+[demo]
+repo = "Úsala en tu equipo para lanzar tus propias apps: [github.com/davidbp845/lanzadera]({url})"
+aviso = "**Demo de solo lectura con datos de ejemplo.** Los interruptores están deshabilitados y en este servidor no se ejecuta nada: puertos, RAM, tableros de GitHub, ADR, actividad de git y estado del VPS son ejemplos fijos."
+deshabilitado = "Deshabilitado en la demo"
+enlace = "Abre localhost en tu equipo"
+github = "Datos de ejemplo"
+
+[tarjetas]
+plegar = "Plegar las tarjetas"
+desplegar = "Desplegar las tarjetas"
+
+[issues]
+titulo = "Issues abiertos por estado"
+sub = "Items del tablero que no están en Done, por proyecto"
+resumen = "{n} issues abiertos en {tableros} tableros"
+vacio = "Ningún proyecto tiene tablero de GitHub, o `gh` no responde."
+
+[actividad]
+titulo = "Actividad"
+sub = "{n} commits en {repos} repositorios · últimas {semanas} semanas"
+resumen = "{n} commits · últimas {semanas} semanas"
+dia = "Día"
+commits = "Commits"
+
+[buscar]
+etiqueta = "Buscar"
+proyecto = "Buscar por nombre, ruta o puerto"
+adr = "Buscar por proyecto, número o decisión"
+
+[filtro]
+activo = "activo"
+parado = "parado"
+
+[orden]
+abiertos = "↓ Abiertos"
+etiqueta = "Ordenar por issues en"
+
+[col]
+proyecto = "Proyecto"
+proyecto_app = "Proyecto / Aplicación"
+prioridad = "Prioridad"
+puerto = "Puerto"
+estado = "Estado"
+enlaces = "Enlaces"
+github = "GitHub"
+ram = "RAM"
+vram = "VRAM"
+servicio = "Servicio"
+
+[prioridad]
+subir = "Subir la prioridad"
+bajar = "Bajar la prioridad"
+
+[estado]
+activa = "🟢 activa"
+activo = "🟢 activo"
+parado = "⚪ parado"
+
+[enlace]
+abrir = "abrir"
+
+[enlaces]
+vacio = "No hay enlaces. Añade filas 'descripcion,enlace,etiquetas' a {fichero} (varias etiquetas se separan con ';')."
+buscar = "Buscar por descripción, enlace o etiqueta..."
+etiquetas = "Etiquetas:"
+contador = "{n} de {total} enlace(s)"
+descripcion = "Descripción"
+enlace = "Enlace"
+
+[vps]
+sin_servidores = "No hay servidores. Añade uno a `datos/{fichero}` con el alias de `~/.ssh/config`:"
+servidor = "Servidor"
+consultando = "Consultando {host}…"
+sin_conexion = ":red[●] **sin conexión** · `{host}` · intento a las {momento}"
+conectado = ":green[●] **conectado** · `{host}` · actualizado a las {momento}"
+error = "**No se pudo consultar el VPS**"
+antiguos = "Datos antiguos: última consulta correcta a las {hora}"
+vacio = "La consulta no devolvió ninguna sección."
+sin_salida = "(sin salida)"
+memoria = "Memoria"
+memoria_detalle = "{usado} usada · {disponible} disponible"
+disco = "Disco /"
+disco_detalle = "{usado} usados de {total}"
+carga = "Carga (1 min)"
+carga_detalle = "{pct} % de {cpus} CPU"
+fallos = "Servicios con fallo"
+fallos_ninguno = "✓ todos en marcha"
+fallos_alguno = "⚠ revisa la sección de abajo"
+alto = "⚠ alto"
+
+[seccion]
+Sistema = "Sistema"
+Memoria = "Memoria"
+Disco = "Disco"
+"Servicios con fallo" = "Servicios con fallo"
+"Procesos con más RAM" = "Procesos con más RAM"
+Contenedores = "Contenedores"
+"Últimos accesos" = "Últimos accesos"
+
+[local]
+midiendo = "Midiendo la RAM…"
+cabecera = "RAM real (RSS) de los proyectos activos · medida a las {hora}"
+error = "**No se pudo leer la tabla de procesos**"
+ninguno = "No hay ningún proyecto activo."
+compartidos = "**{a}** y **{b}** comparten procesos: su RAM se cuenta dos veces."
+ocultos = "{nombres}: activo, pero su proceso es de otro usuario (p. ej. Docker como root); su RAM no se ve y no entra en el total."
+total = "RAM total"
+total_detalle = "de {total} en este equipo"
+vram = "VRAM total"
+vram_detalle = "de {total} en la GPU"
+activos = "Proyectos activos"
+activos_valor = "{n} de {total}"
+activos_detalle = "medidos con su puerto principal"
+mayor = "El que más usa"
+mayor_detalle = "{ram} · {pct} % del total"
+grafico = "RAM por proyecto"
+grafico_sub = "Cada tramo es un servicio; pasa el ratón para ver su RAM"
+puertos = "Puertos"
+puertos_sub = "Los del registro; en verde, los que tienen algo escuchando"
+tabla = "Ver como tabla"
+por_servicio = "{nombre} por servicio"
+no_visible = "no visible"
+total_fila = "Total"
+
+[ayuda]
+interruptor = "Ayuda en pantalla"
+explicacion = "Muestra explicaciones bajo los títulos y al pasar el ratón."
+guardada = "Ayuda en pantalla guardada"
+
+[interruptor]
+activo = "activo"

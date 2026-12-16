@@ -6,7 +6,7 @@ from pathlib import Path
 RAIZ_REPO = Path(__file__).resolve().parent.parent
 # Datos ficticios de la demo pública, versionados en este repo (ADR-0010).
 DEMO = RAIZ_REPO / "demo"
-IDIOMAS = ("es", "en")
+IDIOMAS = ("es", "ca", "en")
 
 
 def demo() -> bool:
@@ -15,7 +15,7 @@ def demo() -> bool:
 
 
 def idioma() -> str:
-    """Idioma inicial del panel: `HOME_LAUNCHER_IDIOMA` (`es`/`en`); si no, inglés en la demo y español fuera."""
+    """Idioma inicial del panel: `HOME_LAUNCHER_IDIOMA` (`es`/`ca`/`en`); si no, inglés en la demo y español fuera."""
     valor = os.environ.get("HOME_LAUNCHER_IDIOMA", "")
     return valor if valor in IDIOMAS else ("en" if demo() else "es")
 
@@ -48,3 +48,7 @@ def vps() -> Path:
 
 def prioridades() -> Path:
     return datos() / "prioridades.toml"
+
+
+def preferencias() -> Path:
+    return datos() / "preferencias.toml"

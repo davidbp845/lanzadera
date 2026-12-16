@@ -1,0 +1,201 @@
+idioma = "Idioma"
+actualizar_tableros = "Actualitza els taulers"
+consultando_tableros = "Consultant els taulers de GitHub…"
+contador = "{n} de {total}"
+esta_app = "aquesta app"
+interruptor_todos = "Engega o atura totes les files visibles"
+repositorio = "repositori"
+tablero = "tauler"
+en_curso = "Claude Code treballant ara a"
+todos_negocios = "Heruka Flow"
+negocio = "Negoci {id}"
+refrescar = "Refresca"
+recalcular = "Torna a calcular"
+script_arranque = "Script d'engegada"
+backend_comun = "Backend comú"
+filtros = "Filtres"
+
+[app]
+nombre = "Llançadora"
+frase = "Engega, atura i enllaça les apps locals"
+
+[pagina]
+Lanzadera = "Llançadora"
+Enlaces = "Enllaços"
+VPS = "VPS"
+Local = "Local"
+ADR = "ADR"
+Configuracion = "Configuració"
+
+[adr]
+resumen = "{n} ADR en {proyectos} projectes · llegides de `doc/A2-ADR/` de cada projecte"
+actualizar = "Actualitza"
+vacio = "Cap projecte del registre té ADR a `doc/A2-ADR/`."
+grafico = "ADR per estat"
+grafico_sub = "Decisions d'arquitectura de cada projecte, pel seu estat"
+revisar = "Per revisar"
+revisar_sub = "L'estat escrit no quadra amb els seus issues a GitHub."
+revisar_nada = "Res a revisar: cada estat quadra amb els seus issues."
+revisar_resumen = "{n} per revisar · {propuestas} propostes sense decidir · {en_curso} acceptades amb issues oberts"
+aviso_propuesta = "Proposta amb tots els issues tancats: passa a Acceptada?"
+cuentas = "**{propuestas}** propostes sense decidir · **{en_curso}** acceptades amb issues oberts"
+proyecto = "Projecte"
+todos = "Tots els projectes"
+filtros = "Filtra per estat"
+"filtro.en_curso" = "Acceptades amb issues oberts"
+mostradas = "{n} de {total} ADR · de més a menys issues oberts"
+"col.proyecto" = "Projecte"
+leyenda_issues = "Issues: punt ple, obert; buit, tancat. L'estat es llegeix de GitHub amb `gh`; sense resposta, només el número."
+"estado.Propuesta" = "Proposta"
+"estado.Aceptada" = "Acceptada"
+"estado.Superada" = "Superada"
+"estado.Rechazada" = "Rebutjada"
+"estado.sin" = "Sense classificar"
+"col.adr" = "ADR"
+"col.decision" = "Decisió"
+"col.estado" = "Estat"
+"col.implementacion" = "Implementació"
+"col.issues" = "Issues"
+"impl.hecha" = "Feta"
+"impl.en_curso" = "En curs"
+"impl.pendiente" = "Pendent"
+"issue.abierto" = "obert"
+"issue.cerrado" = "tancat"
+
+[eje]
+adr = "ADR"
+proyecto = "Projecte"
+estado = "Estat"
+issues = "Issues"
+
+[demo]
+repo = "Fes-la servir al teu equip per engegar les teves apps: [github.com/davidbp845/lanzadera]({url})"
+aviso = "**Demo només de lectura amb dades d'exemple.** Els interruptors estan desactivats i en aquest servidor no s'executa res: ports, RAM, taulers de GitHub, ADR, activitat de git i estat del VPS són exemples fixos."
+deshabilitado = "Desactivat a la demo"
+enlace = "Obre localhost al teu equip"
+github = "Dades d'exemple"
+
+[tarjetas]
+plegar = "Plega les targetes"
+desplegar = "Desplega les targetes"
+
+[issues]
+titulo = "Issues oberts per estat"
+sub = "Elements del tauler que no són a Done, per projecte"
+resumen = "{n} issues oberts en {tableros} taulers"
+vacio = "Cap projecte té tauler de GitHub, o `gh` no respon."
+
+[actividad]
+titulo = "Activitat"
+sub = "{n} commits en {repos} repositoris · últimes {semanas} setmanes"
+resumen = "{n} commits · últimes {semanas} setmanes"
+dia = "Dia"
+commits = "Commits"
+
+[buscar]
+etiqueta = "Cerca"
+proyecto = "Cerca per nom, ruta o port"
+adr = "Cerca per projecte, número o decisió"
+
+[filtro]
+activo = "actiu"
+parado = "aturat"
+
+[orden]
+abiertos = "↓ Oberts"
+etiqueta = "Ordena per issues a"
+
+[col]
+proyecto = "Projecte"
+proyecto_app = "Projecte / Aplicació"
+prioridad = "Prioritat"
+puerto = "Port"
+estado = "Estat"
+enlaces = "Enllaços"
+github = "GitHub"
+ram = "RAM"
+vram = "VRAM"
+servicio = "Servei"
+
+[prioridad]
+subir = "Puja la prioritat"
+bajar = "Abaixa la prioritat"
+
+[estado]
+activa = "🟢 activa"
+activo = "🟢 actiu"
+parado = "⚪ aturat"
+
+[enlace]
+abrir = "obre"
+
+[enlaces]
+vacio = "No hi ha enllaços. Afegeix files 'descripcion,enlace,etiquetas' a {fichero} (diverses etiquetes se separen amb ';')."
+buscar = "Cerca per descripció, enllaç o etiqueta..."
+etiquetas = "Etiquetes:"
+contador = "{n} de {total} enllaç(os)"
+descripcion = "Descripció"
+enlace = "Enllaç"
+
+[vps]
+sin_servidores = "No hi ha servidors. Afegeix-ne un a `datos/{fichero}` amb l'àlies de `~/.ssh/config`:"
+servidor = "Servidor"
+consultando = "Consultant {host}…"
+sin_conexion = ":red[●] **sense connexió** · `{host}` · intent a les {momento}"
+conectado = ":green[●] **connectat** · `{host}` · actualitzat a les {momento}"
+error = "**No s'ha pogut consultar el VPS**"
+antiguos = "Dades antigues: última consulta correcta a les {hora}"
+vacio = "La consulta no ha retornat cap secció."
+sin_salida = "(sense sortida)"
+memoria = "Memòria"
+memoria_detalle = "{usado} usada · {disponible} disponible"
+disco = "Disc /"
+disco_detalle = "{usado} usats de {total}"
+carga = "Càrrega (1 min)"
+carga_detalle = "{pct} % de {cpus} CPU"
+fallos = "Serveis amb error"
+fallos_ninguno = "✓ tots en marxa"
+fallos_alguno = "⚠ revisa la secció de sota"
+alto = "⚠ alt"
+
+[seccion]
+Sistema = "Sistema"
+Memoria = "Memòria"
+Disco = "Disc"
+"Servicios con fallo" = "Serveis amb error"
+"Procesos con más RAM" = "Processos amb més RAM"
+Contenedores = "Contenidors"
+"Últimos accesos" = "Últims accessos"
+
+[local]
+midiendo = "Mesurant la RAM…"
+cabecera = "RAM real (RSS) dels projectes actius · mesurada a les {hora}"
+error = "**No s'ha pogut llegir la taula de processos**"
+ninguno = "No hi ha cap projecte actiu."
+compartidos = "**{a}** i **{b}** comparteixen processos: la seva RAM es compta dues vegades."
+ocultos = "{nombres}: actiu, però el seu procés és d'un altre usuari (p. ex. Docker com a root); la seva RAM no es veu i no entra al total."
+total = "RAM total"
+total_detalle = "de {total} en aquest equip"
+vram = "VRAM total"
+vram_detalle = "de {total} a la GPU"
+activos = "Projectes actius"
+activos_valor = "{n} de {total}"
+activos_detalle = "mesurats amb el seu port principal"
+mayor = "El que més en fa servir"
+mayor_detalle = "{ram} · {pct} % del total"
+grafico = "RAM per projecte"
+grafico_sub = "Cada tram és un servei; passa el ratolí per veure la seva RAM"
+puertos = "Ports"
+puertos_sub = "Els del registre; en verd, els que tenen alguna cosa escoltant"
+tabla = "Mostra com a taula"
+por_servicio = "{nombre} per servei"
+no_visible = "no visible"
+total_fila = "Total"
+
+[ayuda]
+interruptor = "Ajuda en pantalla"
+explicacion = "Mostra explicacions sota els títols i en passar el ratolí."
+guardada = "Ajuda en pantalla desada"
+
+[interruptor]
+activo = "actiu"

@@ -13,12 +13,12 @@ from streamlit.testing.v1 import AppTest
 import actividad
 import demo
 import graficos
-import textos
+import idioma as textos
 import vps
-from config import paths
+from config import paths, preferencias
 
 APP = str(Path(__file__).parent.parent / "app.py")
-PAGINAS = ["Lanzadera", "ADR", "Enlaces", "VPS", "Local"]
+PAGINAS = ["Lanzadera", "ADR", "Enlaces", "VPS", "Local", "Configuracion"]
 
 
 @pytest.fixture
@@ -60,7 +60,7 @@ def _tabla(at):
     return [h.proto.body for h in at.get("html") if "stCaptionContainer" not in h.proto.body][-1]
 
 
-@pytest.mark.parametrize("idioma", ["en", "es"])
+@pytest.mark.parametrize("idioma", paths.IDIOMAS)
 @pytest.mark.parametrize("pagina", PAGINAS)
 def test_las_paginas_de_la_demo_no_ejecutan_nada(modo_demo, monkeypatch, pagina, idioma):
     # Por entorno y no por session_state: AppTest aplica el format_func del menú fuera de la
@@ -68,13 +68,20 @@ def test_las_paginas_de_la_demo_no_ejecutan_nada(modo_demo, monkeypatch, pagina,
     monkeypatch.setenv("HOME_LAUNCHER_IDIOMA", idioma)
     at = _abrir(pagina)
     assert not at.exception
-    assert at.info[0].value == textos.texto(idioma, "demo.aviso")
+    assert at.sidebar.info[0].value == textos.texto(idioma, "demo.aviso")
 
 
 def test_la_demo_empieza_en_ingles_con_los_interruptores_deshabilitados(modo_demo):
     at = _abrir()
     assert at.title[0].value == "Launchpad"
-    assert [enlace.value for enlace in at.sidebar.get("page_link")] == ["Launchpad", "ADRs", "Links", "VPS", "Local"]
+    assert [enlace.value for enlace in at.sidebar.get("page_link")] == [
+        "Launchpad",
+        "ADRs",
+        "Links",
+        "VPS",
+        "Local",
+        "Settings",
+    ]
     assert at.toggle and all(toggle.disabled for toggle in at.toggle)
 
 
@@ -130,8 +137,9 @@ def test_las_tarjetas_de_adr_se_pliegan_juntas_con_su_resumen(modo_demo):
     assert len(at.get("vega_lite_chart")) == 1
 
 
-def test_los_dos_idiomas_tienen_los_mismos_textos():
-    assert textos.TEXTOS["es"].keys() == textos.TEXTOS["en"].keys()
+@pytest.mark.parametrize("otro", ["ca", "en"])
+def test_los_catalogos_tienen_las_mismas_claves(otro):
+    assert textos.catalogo(otro).keys() == textos.catalogo("es").keys()
 
 
 @pytest.mark.parametrize(
@@ -297,7 +305,7 @@ def test_un_fallo_de_gh_no_se_queda_en_cache(modo_demo, monkeypatch):
         return {"Backlog": 1, "Ready": 0, "In progress": 0, "In review": 0, "Done": 0} if red["hay"] else None
 
     monkeypatch.setattr(demo, "recuento", recuento)
-    vacio = textos.TEXTOS["en"]["issues.vacio"]
+    vacio = textos.catalogo("en")["issues.vacio"]
     at = _abrir()
     assert any(vacio in c.value for c in at.caption)
     red["hay"] = True
@@ -354,3 +362,37 @@ def test_en_la_demo_las_flechas_de_prioridad_no_escriben(modo_demo):
     assert not at.exception
     assert at.session_state["prioridades_demo"]["mail"] == 4
     assert fichero.read_text(encoding="utf-8") == antes
+
+
+@pytest.mark.parametrize("demo_activa", [False, True])
+def test_configuracion_guarda_la_ayuda_y_en_demo_no_escribe(monkeypatch, tmp_path, demo_activa):
+    # El registro de la demo, copiado a la carpeta temporal: así la escritura se ve sin tocar demo/.
+    for fichero in paths.DEMO.iterdir():
+        (tmp_path / fichero.name).write_bytes(fichero.read_bytes())
+    monkeypatch.setenv("HOME_LAUNCHER_RAIZ", str(tmp_path))
+    if demo_activa:
+        monkeypatch.setenv("HOME_LAUNCHER_DEMO", "1")
+    else:
+        monkeypatch.delenv("HOME_LAUNCHER_DEMO", raising=False)
+    st.cache_data.clear()
+    at = AppTest.from_file(APP, default_timeout=30)
+    at.run()
+    ir_a(at, "configuracion")
+    at.toggle(key="ayuda_pantalla").set_value(False).run()
+    assert not at.exception
+    assert at.toggle(key="ayuda_pantalla").value is False
+    fichero = tmp_path / "preferencias.toml"
+    assert fichero.exists() is not demo_activa
+    assert demo_activa or preferencias.ayuda(fichero) is False
+
+
+@pytest.mark.parametrize("activa", [True, False])
+def test_la_ayuda_apagada_quita_explicaciones_y_help(modo_demo, activa):
+    at = AppTest.from_file(APP, default_timeout=30)
+    at.session_state["ayuda_demo"] = activa
+    at.run()
+    assert not at.exception
+    assert any(c.value == textos.texto("en", "issues.sub") for c in at.caption) is activa
+    assert bool(at.button(key="plegar_issues").help) is activa
+    # El motivo de un interruptor deshabilitado en la demo se sigue viendo.
+    assert all(toggle.help == textos.texto("en", "demo.deshabilitado") for toggle in at.toggle)

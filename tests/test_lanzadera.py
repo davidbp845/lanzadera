@@ -222,6 +222,7 @@ def test_menu_sin_negocios(lanzadera):
         "Enlaces",
         "VPS",
         "Local",
+        "Configuración",
     ]
 
 

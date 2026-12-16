@@ -1,0 +1,201 @@
+idioma = "Language"
+actualizar_tableros = "Refresh boards"
+consultando_tableros = "Querying the GitHub boards…"
+contador = "{n} of {total}"
+esta_app = "this app"
+interruptor_todos = "Start or stop every visible row"
+repositorio = "repo"
+tablero = "board"
+en_curso = "Claude Code working now on"
+todos_negocios = "All businesses"
+negocio = "Business {id}"
+refrescar = "Refresh"
+recalcular = "Recalculate"
+script_arranque = "Start script"
+backend_comun = "Shared backend"
+filtros = "Filters"
+
+[app]
+nombre = "Launchpad"
+frase = "Starts, stops and links local apps"
+
+[pagina]
+Lanzadera = "Launchpad"
+Enlaces = "Links"
+VPS = "VPS"
+Local = "Local"
+ADR = "ADRs"
+Configuracion = "Settings"
+
+[adr]
+resumen = "{n} ADRs in {proyectos} projects · read from each project's `doc/A2-ADR/`"
+actualizar = "Refresh"
+vacio = "No project in the registry has ADRs in `doc/A2-ADR/`."
+grafico = "ADRs by status"
+grafico_sub = "Architecture decisions of each project, by status"
+revisar = "To review"
+revisar_sub = "The written status doesn't match its issues on GitHub."
+revisar_nada = "Nothing to review: every status matches its issues."
+revisar_resumen = "{n} to review · {propuestas} proposals pending · {en_curso} accepted with open issues"
+aviso_propuesta = "Proposed with all its issues closed: accept it?"
+cuentas = "**{propuestas}** proposals pending · **{en_curso}** accepted with open issues"
+proyecto = "Project"
+todos = "All projects"
+filtros = "Filter by status"
+"filtro.en_curso" = "Accepted with open issues"
+mostradas = "{n} of {total} ADRs · most open issues first"
+"col.proyecto" = "Project"
+leyenda_issues = "Issues: filled dot, open; hollow, closed. The status is read from GitHub with `gh`; without an answer, just the number."
+"estado.Propuesta" = "Proposed"
+"estado.Aceptada" = "Accepted"
+"estado.Superada" = "Superseded"
+"estado.Rechazada" = "Rejected"
+"estado.sin" = "Unclassified"
+"col.adr" = "ADR"
+"col.decision" = "Decision"
+"col.estado" = "Status"
+"col.implementacion" = "Implementation"
+"col.issues" = "Issues"
+"impl.hecha" = "Done"
+"impl.en_curso" = "In progress"
+"impl.pendiente" = "Pending"
+"issue.abierto" = "open"
+"issue.cerrado" = "closed"
+
+[eje]
+adr = "ADRs"
+proyecto = "Project"
+estado = "Status"
+issues = "Issues"
+
+[demo]
+repo = "Run it on your machine to launch your own apps: [github.com/davidbp845/lanzadera]({url})"
+aviso = "**Read-only demo with sample data.** Switches are disabled and nothing runs on this server: ports, RAM, GitHub boards, ADRs, git activity and the VPS status are fixed examples."
+deshabilitado = "Disabled in the demo"
+enlace = "Opens localhost on your machine"
+github = "Sample data"
+
+[tarjetas]
+plegar = "Collapse the cards"
+desplegar = "Expand the cards"
+
+[issues]
+titulo = "Open issues by status"
+sub = "Board items not yet Done, per project"
+resumen = "{n} open issues on {tableros} boards"
+vacio = "No project has a GitHub board, or `gh` is not answering."
+
+[actividad]
+titulo = "Activity"
+sub = "{n} commits across {repos} repositories · last {semanas} weeks"
+resumen = "{n} commits · last {semanas} weeks"
+dia = "Day"
+commits = "Commits"
+
+[buscar]
+etiqueta = "Search"
+proyecto = "Search by name, path or port"
+adr = "Search by project, number or decision"
+
+[filtro]
+activo = "running"
+parado = "stopped"
+
+[orden]
+abiertos = "↓ Open"
+etiqueta = "Sort by issues in"
+
+[col]
+proyecto = "Project"
+proyecto_app = "Project / App"
+prioridad = "Priority"
+puerto = "Port"
+estado = "Status"
+enlaces = "Links"
+github = "GitHub"
+ram = "RAM"
+vram = "VRAM"
+servicio = "Service"
+
+[prioridad]
+subir = "Raise the priority"
+bajar = "Lower the priority"
+
+[estado]
+activa = "🟢 active"
+activo = "🟢 running"
+parado = "⚪ stopped"
+
+[enlace]
+abrir = "open"
+
+[enlaces]
+vacio = "No links yet. Add 'descripcion,enlace,etiquetas' rows to {fichero} (separate several tags with ';')."
+buscar = "Search by description, link or tag..."
+etiquetas = "Tags:"
+contador = "{n} of {total} link(s)"
+descripcion = "Description"
+enlace = "Link"
+
+[vps]
+sin_servidores = "No servers yet. Add one to `datos/{fichero}` with its `~/.ssh/config` alias:"
+servidor = "Server"
+consultando = "Querying {host}…"
+sin_conexion = ":red[●] **disconnected** · `{host}` · tried at {momento}"
+conectado = ":green[●] **connected** · `{host}` · updated at {momento}"
+error = "**Could not query the VPS**"
+antiguos = "Stale data: last successful query at {hora}"
+vacio = "The query returned no sections."
+sin_salida = "(no output)"
+memoria = "Memory"
+memoria_detalle = "{usado} used · {disponible} available"
+disco = "Disk /"
+disco_detalle = "{usado} used of {total}"
+carga = "Load (1 min)"
+carga_detalle = "{pct}% of {cpus} CPUs"
+fallos = "Failed services"
+fallos_ninguno = "✓ all running"
+fallos_alguno = "⚠ see the section below"
+alto = "⚠ high"
+
+[seccion]
+Sistema = "System"
+Memoria = "Memory"
+Disco = "Disk"
+"Servicios con fallo" = "Failed services"
+"Procesos con más RAM" = "Top RAM processes"
+Contenedores = "Containers"
+"Últimos accesos" = "Last logins"
+
+[local]
+midiendo = "Measuring RAM…"
+cabecera = "Real RAM (RSS) of running projects · measured at {hora}"
+error = "**Could not read the process table**"
+ninguno = "No project is running."
+compartidos = "**{a}** and **{b}** share processes: their RAM is counted twice."
+ocultos = "{nombres}: running, but its process belongs to another user (e.g. Docker as root); its RAM is not visible and is left out of the total."
+total = "Total RAM"
+total_detalle = "of {total} on this machine"
+vram = "Total VRAM"
+vram_detalle = "of {total} on the GPU"
+activos = "Running projects"
+activos_valor = "{n} of {total}"
+activos_detalle = "checked on their main port"
+mayor = "Heaviest"
+mayor_detalle = "{ram} · {pct}% of the total"
+grafico = "RAM by project"
+grafico_sub = "Each segment is a service; hover for its RAM"
+puertos = "Ports"
+puertos_sub = "From the registry; green when something listens"
+tabla = "Show as a table"
+por_servicio = "{nombre} by service"
+no_visible = "not visible"
+total_fila = "Total"
+
+[ayuda]
+interruptor = "On-screen help"
+explicacion = "Shows explanations under the titles and on hover."
+guardada = "On-screen help saved"
+
+[interruptor]
+activo = "running"

@@ -53,6 +53,10 @@ Cargado por `config/prioridades.py:cargar()`; lo escribe solo el panel, con las 
 
 En la demo, `demo/prioridades.toml` da los valores de partida y las flechas solo los cambian en la sesión.
 
+## Preferencias — `datos/preferencias.toml`
+
+Cargado por `config/preferencias.py:ayuda()`; lo escribe solo la página Configuración del panel. Una clave, `ayuda` (`true`/`false`): si se pinta la ayuda en pantalla. Sin fichero o sin la clave, `true`. En la demo no se lee ni se escribe: la elección dura la sesión.
+
 ## Servidores — `datos/vps.toml`
 
 Cargado por `config/vps.py:cargar()` para la página VPS ([ADR-0008](../A2-ADR/0008-pagina-vps-estado-por-ssh-bajo-demanda.md)). Si no existe, la página explica cómo crearlo.
