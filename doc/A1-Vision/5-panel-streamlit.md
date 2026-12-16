@@ -82,7 +82,7 @@ Estado de las decisiones de arquitectura de cada proyecto ([ADR-0020](../A2-ADR/
 
 ## Modo demo
 
-Con `HOME_LAUNCHER_DEMO=1` el panel es la demo pública de solo lectura ([ADR-0010](../A2-ADR/0010-demo-publica-de-solo-lectura.md)):
+Con `HOME_LAUNCHER_DEMO=1` el panel es la demo pública de solo lectura ([ADR-0027](../A2-ADR/0027-demo-publica-e-interfaz-en-tres-idiomas.md)):
 
 - Datos de `demo/` del repo (`proyectos.toml`, `enlaces.csv`, `vps.toml`, `prioridades.toml`) en vez de `../datos`, y el estado que fuera de la demo se consulta al sistema, de `demo/estado.toml` (puertos en escucha, negocios, GitHub, ADR, RAM, VRAM) y `demo/vps.txt` (salida de `estado_vps.sh`). La actividad se genera, siempre igual para cada día (`demo.py`).
 - Ninguna función que consulte el sistema llega a ejecutarse: puertos, procesos, `nvidia-smi`, ficheros de ADR, `gh`, `git`, `dev_up.sh`, `dev_down.sh` y SSH devuelven los datos de ejemplo, y arrancar o parar no hace nada.

@@ -17,7 +17,7 @@ Salvo la 0001 y la 0004 (tomadas al aplicar la metodología), recogen decisiones
 | [0007](0007-estructura-plana-sin-hexagonal.md) | Estructura plana (`app.py` + `config/`), sin hexagonal | Aceptada |
 | [0008](0008-pagina-vps-estado-por-ssh-bajo-demanda.md) | Página VPS: estado por SSH bajo demanda, servidores en `datos/vps.toml` | Aceptada |
 | [0009](0009-negocios-como-filas-de-la-lanzadera.md) | Negocios como filas de la Lanzadera, sin página propia | Superada por 0026 |
-| [0010](0010-demo-publica-de-solo-lectura.md) | Demo pública de solo lectura con datos de ejemplo (`HOME_LAUNCHER_DEMO`) | Aceptada |
+| [0010](0010-demo-publica-de-solo-lectura.md) | Demo pública de solo lectura con datos de ejemplo (`HOME_LAUNCHER_DEMO`) | Superada por 0027 |
 | [0011](0011-licencia-mit.md) | Licencia MIT para el repo | Aceptada |
 | [0012](0012-lanzadera-sustituye-a-home.md) | El repo público `lanzadera` sustituye a `home`, que se archiva | Superada por 0024 |
 | [0013](0013-host-opcional-en-los-enlaces.md) | Host opcional en los enlaces de un proyecto (`admin.localhost`) | Aceptada |
@@ -34,3 +34,4 @@ Salvo la 0001 y la 0004 (tomadas al aplicar la metodología), recogen decisiones
 | [0024](0024-contenedor-local-y-repo-publico-lanzadera.md) | Contenedor solo local con los datos; el código y la documentación, en el repo público `lanzadera` como submódulo (sustituye a 0001 y 0012) | Aceptada |
 | [0025](0025-estado-arranque-y-parada-en-linux-y-windows.md) | Estado por puerto o por proceso, arranque del launcher y parada en Linux y Windows (sustituye a 0003, 0006, 0014 y 0017) | Aceptada |
 | [0026](0026-negocios-tipos-y-github-de-cada-fila.md) | Negocios como filas, tipo de aplicación y GitHub de cada fila (sustituye a 0005, 0009, 0015, 0021 y 0022) | Aceptada |
+| [0027](0027-demo-publica-e-interfaz-en-tres-idiomas.md) | Demo pública de solo lectura e interfaz en español, català e inglés (sustituye a 0010) | Aceptada |

@@ -38,5 +38,5 @@ Cómo funciona hoy la Lanzadera. Es lo que se lee para saberlo: las ADR de [A2](
 ## Despliegues
 
 - **Uso**: `127.0.0.1:8501`, sin autenticación.
-- **Demo pública** ([0010](../A2-ADR/0010-demo-publica-de-solo-lectura.md)): el mismo código con `HOME_LAUNCHER_DEMO=1` en Streamlit Community Cloud, que se despliega con cada push a `main`. Es solo lectura de verdad: cada función que consulta el sistema lee `demo/` en vez de ejecutar nada. Los textos visibles salen de `textos/` en español, catalán o inglés (`HOME_LAUNCHER_IDIOMA`).
+- **Demo pública** ([0027](../A2-ADR/0027-demo-publica-e-interfaz-en-tres-idiomas.md)): el mismo código con `HOME_LAUNCHER_DEMO=1` en Streamlit Community Cloud, que se despliega con cada push a `main`. Es solo lectura de verdad: cada función que consulta el sistema lee `demo/` en vez de ejecutar nada. Los textos visibles salen de `textos/` en español, catalán o inglés (`HOME_LAUNCHER_IDIOMA`).
 - **Licencia** MIT para el repo ([0011](../A2-ADR/0011-licencia-mit.md)).

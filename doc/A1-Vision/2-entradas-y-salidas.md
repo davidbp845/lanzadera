@@ -19,7 +19,7 @@
 | Lista de negocios y sus puertos | `HerukaLife/heruka-flow/scripts/dev_up.sh --listar` | heruka-flow |
 | Interruptores del panel y botón Refrescar | Interacción del usuario | El usuario |
 
-Con `HOME_LAUNCHER_DEMO=1`, todas estas entradas salen de `demo/` y no se consulta nada del sistema ([ADR-0010](../A2-ADR/0010-demo-publica-de-solo-lectura.md)).
+Con `HOME_LAUNCHER_DEMO=1`, todas estas entradas salen de `demo/` y no se consulta nada del sistema ([ADR-0027](../A2-ADR/0027-demo-publica-e-interfaz-en-tres-idiomas.md)).
 
 Los ficheros de `datos/` se releen en cada recarga de la página (Streamlit reejecuta `app.py`): un cambio se ve al refrescar, sin reiniciar el servicio.
 

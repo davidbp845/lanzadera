@@ -70,7 +70,7 @@ Cargado por `config/vps.py:cargar()` para la página VPS ([ADR-0008](../A2-ADR/0
 
 ## Estado de la demo — `demo/estado.toml` y `demo/vps.txt`
 
-Solo en el modo demo ([ADR-0010](../A2-ADR/0010-demo-publica-de-solo-lectura.md)), leídos por `demo.py`. Sustituyen a lo que fuera de la demo se consulta al sistema:
+Solo en el modo demo ([ADR-0027](../A2-ADR/0027-demo-publica-e-interfaz-en-tres-idiomas.md)), leídos por `demo.py`. Sustituyen a lo que fuera de la demo se consulta al sistema:
 
 | Clave | Sustituye a |
 |---|---|

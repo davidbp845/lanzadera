@@ -32,4 +32,4 @@ Se quiere compartir la Lanzadera con la comunidad Streamlit ([#10](https://githu
 
 ## Estado
 
-Aceptada (2026-10-27). Implementación: [#11](https://github.com/davidbp845/home/issues/11).
+Superada por 0027 (aceptada el 2026-10-27). Implementación: [#11](https://github.com/davidbp845/home/issues/11).
